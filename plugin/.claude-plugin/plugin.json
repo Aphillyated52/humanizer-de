@@ -1,0 +1,18 @@
+{
+  "name": "humanizer",
+  "description": "Schreibt KI-klingenden Text so um, dass er menschlich klingt, ohne den Inhalt zu verändern.",
+  "version": "4.0.0-de.a32f244",
+  "author": {
+    "name": "blader (Original), Aphillyated52 (deutsche Beschreibung)",
+    "url": "https://github.com/blader/humanizer"
+  },
+  "homepage": "https://github.com/Aphillyated52/humanizer-de",
+  "repository": "https://github.com/Aphillyated52/humanizer-de",
+  "license": "MIT",
+  "keywords": [
+    "writing",
+    "editing",
+    "humanize",
+    "deutsch"
+  ]
+}

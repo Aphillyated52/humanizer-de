@@ -1,0 +1,33 @@
+name: Original übernehmen
+
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Original holen
+        run: git clone --depth 1 https://github.com/blader/humanizer.git "$RUNNER_TEMP/upstream"
+      - name: Deutsche Fassung bauen
+        run: python3 scripts/aktualisiere.py "$RUNNER_TEMP/upstream"
+      - name: Lebenszeichen (GitHub schaltet Zeitpläne nach 60 Tagen ohne Commit ab)
+        run: |
+          letzter=$(git log -1 --format=%ct)
+          if [ $(( $(date +%s) - letzter )) -gt $(( 45 * 86400 )) ]; then
+            date -u +%F > .github/lebenszeichen
+          fi
+      - name: Veröffentlichen, falls sich etwas geändert hat
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Nichts Neues."; exit 0; fi
+          git commit -m "Original $(head -c 7 UPSTREAM.txt) übernommen"
+          git push

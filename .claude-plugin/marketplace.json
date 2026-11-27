@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "humanizer-de",
+  "owner": {
+    "name": "Aphillyated52",
+    "url": "https://github.com/Aphillyated52"
+  },
+  "description": "humanizer von blader mit deutscher Beschreibung, täglich automatisch nachgezogen.",
+  "plugins": [
+    {
+      "name": "humanizer",
+      "source": "./plugin",
+      "description": "Schreibt KI-klingenden Text so um, dass er menschlich klingt, ohne den Inhalt zu verändern.",
+      "license": "MIT",
+      "keywords": ["writing", "editing", "humanize", "deutsch"]
+    }
+  ]
+}
