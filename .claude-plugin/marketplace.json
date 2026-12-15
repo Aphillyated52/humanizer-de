@@ -5,7 +5,7 @@
     "name": "Aphillyated52",
     "url": "https://github.com/Aphillyated52"
   },
-  "description": "humanizer von blader mit deutscher Beschreibung, täglich automatisch nachgezogen.",
+  "description": "humanizer von blader mit deutscher Beschreibung, wöchentlich automatisch nachgezogen.",
   "plugins": [
     {
       "name": "humanizer",

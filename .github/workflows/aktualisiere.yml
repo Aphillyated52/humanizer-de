@@ -1,8 +1,9 @@
 name: Original übernehmen
 
 on:
+  # Einmal pro Woche, montags 04:17 UTC (Philly 15.12.2026: täglich bringt nichts).
   schedule:
-    - cron: "17 4 * * *"
+    - cron: "17 4 * * 1"
   workflow_dispatch:
 
 permissions:
