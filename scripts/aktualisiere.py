@@ -38,6 +38,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 ZIEL_SKILL = ROOT / "plugin" / "skills" / "humanizer" / "SKILL.md"
 ZIEL_LIZENZ = ROOT / "plugin" / "LICENSE"
 PLUGIN_JSON = ROOT / "plugin" / ".claude-plugin" / "plugin.json"
+MARKETPLACE_JSON = ROOT / ".claude-plugin" / "marketplace.json"
 UPSTREAM_TXT = ROOT / "UPSTREAM.txt"
 
 
@@ -130,6 +131,15 @@ def main() -> int:
     plugin = json.loads(PLUGIN_JSON.read_text(encoding="utf-8"))
     plugin["version"] = f"{version}-de.{sha[:7]}"
     PLUGIN_JSON.write_text(json.dumps(plugin, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    # Das claude.ai-Konto liest neue Fassungen nur ein, wenn die Version auch im
+    # Marketplace-Eintrag steht (wie bei impeccable und last30days). Ohne sie blieb
+    # das Konto ab 28.11.2026 auf der ersten Fassung stehen.
+    markt = json.loads(MARKETPLACE_JSON.read_text(encoding="utf-8"))
+    for eintrag in markt.get("plugins", []):
+        if eintrag.get("name") == "humanizer":
+            eintrag["version"] = plugin["version"]
+    MARKETPLACE_JSON.write_text(json.dumps(markt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     UPSTREAM_TXT.write_text(
         f"{sha}\n{datum}\n{version}\n" + "".join(f"HINWEIS: {h}\n" for h in hinweise),
