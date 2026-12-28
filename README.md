@@ -18,3 +18,7 @@ Alles andere ist wortgleich mit dem Original. Lizenz: MIT, wie das Original (`pl
 ```
 
 Von Hand neu bauen: `python3 scripts/aktualisiere.py <pfad-zum-klon-von-blader/humanizer>`
+
+## Veröffentlichen nur per Pull Request
+
+Das claude.ai-Konto (Cowork, claude.ai) holt neue Fassungen von selbst nur, wenn ein Pull Request nach `main` übernommen wird. Ein direkter Push kommt dort nicht an (anthropics/claude-code, Fehlerbericht 93825, Stand 28.12.2026).
