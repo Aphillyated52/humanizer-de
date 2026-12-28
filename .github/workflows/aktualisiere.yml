@@ -5,9 +5,15 @@ on:
   schedule:
     - cron: "17 4 * * 1"
   workflow_dispatch:
+    inputs:
+      probe:
+        description: "Probe: auch ohne neue Fassung einen Pull Request übernehmen"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
   sync:
@@ -20,16 +26,40 @@ jobs:
       - name: Deutsche Fassung bauen
         run: python3 scripts/aktualisiere.py "$RUNNER_TEMP/upstream"
       - name: Lebenszeichen (GitHub schaltet Zeitpläne nach 60 Tagen ohne Commit ab)
+        env:
+          PROBE: ${{ inputs.probe }}
         run: |
           letzter=$(git log -1 --format=%ct)
-          if [ $(( $(date +%s) - letzter )) -gt $(( 45 * 86400 )) ]; then
-            date -u +%F > .github/lebenszeichen
+          if [ "$PROBE" = "true" ] || [ $(( $(date +%s) - letzter )) -gt $(( 45 * 86400 )) ]; then
+            date -u +%FT%TZ > .github/lebenszeichen
           fi
-      - name: Veröffentlichen, falls sich etwas geändert hat
+      # Nur ein übernommener Pull Request stößt den Abgleich im claude.ai-Konto an, ein direkter Push nicht
+      # (anthropics/claude-code, Fehlerbericht 93825; am 28.12.2026 mit beiden Spiegeln geprüft).
+      # Braucht die Repo-Einstellung „Allow GitHub Actions to create and approve pull requests“.
+      # Fehlt sie, wird direkt gepusht (Mac bleibt aktuell) und der Lauf wird rot.
+      - name: Veröffentlichen per Pull Request, falls sich etwas geändert hat
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then echo "Nichts Neues."; exit 0; fi
           git commit -m "Original $(head -c 7 UPSTREAM.txt) übernommen"
-          git push
+          zweig="auto/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git push origin "HEAD:refs/heads/$zweig"
+          if ! gh pr create --base main --head "$zweig" --title "$(git log -1 --format=%s)" --body "Automatisch vom Wochenjob."; then
+            git push origin HEAD:main
+            git push origin --delete "$zweig"
+            echo "::error::Kein Pull Request möglich, direkt gepusht. Das claude.ai-Konto bleibt so auf dem alten Stand."
+            exit 1
+          fi
+          for versuch in 1 2 3 4 5 6; do
+            if gh pr merge "$zweig" --merge; then
+              git push origin --delete "$zweig" || true
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Pull Request ließ sich nicht übernehmen, er ist noch offen."
+          exit 1
