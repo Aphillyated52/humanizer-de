@@ -1,6 +1,6 @@
 ---
 name: humanizer
-description: "Schreibt KI-klingenden Text so um, dass er menschlich und nach dem Autor klingt, ohne den Inhalt zu verändern. Nutzen beim Überarbeiten oder Prüfen von Prosa auf AI-Tells: not-X-but-Y-Kontraste, dramatische Schluss-Sätze, erzwungene Dreier, Dashes überall, aufgeblähte Claims, Verkaufssprache, Standard-AI-Wörter, Deko-Fett, Chatbot-Reste. Trigger: 'humanizer', 'menschlicher machen', 'Text entschwurbeln', 'klingt nach KI', 'klingt nach ChatGPT', 'AI-Tells entfernen', 'humanize', 'de-AI'."
+description: "Schreibt KI-klingenden ENGLISCHEN Text so um, dass er menschlich und nach dem Autor klingt, ohne den Inhalt zu verändern. Nutzen beim Überarbeiten oder Prüfen von Prosa auf AI-Tells: not-X-but-Y-Kontraste, dramatische Schluss-Sätze, erzwungene Dreier, Dashes überall, aufgeblähte Claims, Verkaufssprache, Standard-AI-Wörter, Deko-Fett, Chatbot-Reste. Trigger: 'humanizer', 'menschlicher machen', 'Text entschwurbeln', 'klingt nach KI', 'klingt nach ChatGPT', 'AI-Tells entfernen', 'humanize', 'de-AI'. Deutsche Texte macht der Skill humanizer-de."
 license: MIT
 metadata:
   version: "5.0.2-de"
@@ -8,6 +8,8 @@ metadata:
 ---
 
 # Humanizer
+
+**German text:** stop here and use the skill `humanizer-de` (`philly-skills:humanizer-de`) instead, if it is available. Everything below is for English prose.
 
 Do not make anything up.
 
