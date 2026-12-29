@@ -1,5 +1,5 @@
-772ddef05eaca885ea74a24eb3ff56c96a200a3b
-2026-12-20
+897c4c2d4ba6af94e842382c0a1df9fea419e121
+2026-12-28
 5.0.2
 HINWEIS: Intro-Anker fehlt, Zusatz unter die Überschrift gesetzt.
 HINWEIS: Schritt 2/3 nicht gefunden, Nichts-erfinden-Regel hinter das Intro gesetzt.
