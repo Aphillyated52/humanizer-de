@@ -4,7 +4,7 @@ description: "Schreibt KI-klingenden ENGLISCHEN Text so um, dass er menschlich u
 license: MIT
 metadata:
   version: "5.0.2-de"
-  quelle: "blader/humanizer 772ddef (2026-12-20); deutsche description; Zusatz 'Do not make anything up.' im Intro"
+  quelle: "blader/humanizer 897c4c2 (2026-12-28); deutsche description; Zusatz 'Do not make anything up.' im Intro"
 ---
 
 # Humanizer
